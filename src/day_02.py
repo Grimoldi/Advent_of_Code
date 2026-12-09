@@ -68,9 +68,9 @@ def build_weighten_instructions(instructions: str) -> str:
     weighten_instructions = ""
     remaining_instructions = instructions
     for weight in DISTANCE_WEIGHT:
-
         while weight in remaining_instructions:
             weighten_instructions += weight
+
             index = remaining_instructions.index(weight)
             left_instructions = remaining_instructions[:index]
             right_instructions = remaining_instructions[index + 1 :]
