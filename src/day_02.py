@@ -38,21 +38,20 @@ def calculate_total_distance(
 ) -> int:
     """Given a program and a set of instructions, calculate the total distance."""
     distance = 0
-    extended_program = DEFAULT_PROGRAM
+    remaining_program = DEFAULT_PROGRAM
     for instruction in instructions:
         try:
             distance_sprint, remaining_program = calculate_travel_distance(
-                extended_program,
+                remaining_program,
                 instruction,
             )
         except ValueError:
             distance_sprint, remaining_program = calculate_travel_distance(
-                f"{extended_program}{DEFAULT_PROGRAM}",
+                f"{remaining_program}{DEFAULT_PROGRAM}",
                 instruction,
             )
 
         distance += distance_sprint
-        extended_program = f"{remaining_program}{DEFAULT_PROGRAM}"
         logger.debug(
             f"For instruction {instruction} the robot has traveled {distance_sprint}"
             f" adding to the previous {distance - distance_sprint} for a total of {distance}"
