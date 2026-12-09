@@ -72,12 +72,8 @@ def build_weighten_instructions(instructions: str) -> str:
         while weight in remaining_instructions:
             weighten_instructions += weight
             index = remaining_instructions.index(weight)
-            if index == 0:
-                left_instructions = ""
-                right_instructions = remaining_instructions[index + 1 :]
-            else:
-                left_instructions = remaining_instructions[0:index]
-                right_instructions = remaining_instructions[index + 1 :]
+            left_instructions = remaining_instructions[:index]
+            right_instructions = remaining_instructions[index + 1 :]
             remaining_instructions = f"{left_instructions}{right_instructions}"
 
     return weighten_instructions
