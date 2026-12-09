@@ -36,7 +36,7 @@ def calculate_travel_distance(
 def calculate_total_distance(
     instructions: str,
 ) -> int:
-    """Given a program and a set of instructions, calculate the total distance."""
+    """Given a set of instructions, calculate the total distance."""
     distance = 0
     remaining_program = DEFAULT_PROGRAM
     for instruction in instructions:
@@ -61,8 +61,8 @@ def calculate_total_distance(
 
 def build_weighten_instructions(instructions: str) -> str:
     """
-    Reorder the instruction by weigth.
-    I know a way with sorted an lambda must exists though!
+    Reorder the instructions by weigth.
+    I know a smarter way with sorted an lambda must exists though!
     """
     weighten_instructions = ""
     remaining_instructions = instructions
