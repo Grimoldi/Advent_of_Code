@@ -22,7 +22,10 @@ def group_by_number(data: list[int]) -> Iterator:
     return groupby(sorted(data))
 
 
-def count_by_occurrence(groups: Iterator) -> list[tuple[int, int]]:
+def count_by_occurrence(
+    groups: Iterator,
+    most: bool = True,
+) -> list[tuple[int, int]]:
     """Count of many occurrence for a number."""
     counter: list[tuple[int, int]] = []
     for number, group in groups:
@@ -31,7 +34,7 @@ def count_by_occurrence(groups: Iterator) -> list[tuple[int, int]]:
         counter.append((key, number))
         logger.debug(f"Added tuple for {number} with {key} occurrence.")
     key_func = lambda x: x[0]
-    data = sorted(counter, reverse=True, key=key_func)
+    data = sorted(counter, reverse=most, key=key_func)
     return data
 
 
