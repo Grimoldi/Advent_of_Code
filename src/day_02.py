@@ -1,0 +1,52 @@
+import sys
+
+from loguru import logger
+
+logger.remove()
+logger.add(
+    sys.stdout,
+    colorize=True,
+    # level="DEBUG",
+    level="INFO",
+)
+
+DEFAULT_PROGRAM = "roygbv"
+
+
+def calculate_travel_distance(
+    program: str,
+    instruction: str,
+) -> tuple[int, str]:
+    """
+    Calculate how much the robot has traveled to the next program.
+    Returns the number of the steps and the remaining program.
+    """
+    distance = program.index(instruction, 1)
+    return (distance, program[distance:])
+
+
+def calculate_total_distance(
+    instructions: str,
+) -> int:
+    """Given a program and a set of instructions, calculate the total distance."""
+    distance = 0
+    extended_program = DEFAULT_PROGRAM
+    for instruction in instructions:
+        try:
+            distance_sprint, remaining_program = calculate_travel_distance(
+                extended_program,
+                instruction,
+            )
+        except ValueError:
+            distance_sprint, remaining_program = calculate_travel_distance(
+                f"{extended_program}{DEFAULT_PROGRAM}",
+                instruction,
+            )
+
+        distance += distance_sprint
+        extended_program = f"{remaining_program}{DEFAULT_PROGRAM}"
+        logger.debug(
+            f"For instruction {instruction} the robot has traveled {distance_sprint}"
+            f" adding to the previous {distance - distance_sprint} for a total of {distance}"
+        )
+    return distance
