@@ -1,55 +1,41 @@
+import pytest
+from loguru import logger
+
 import data_loader
-import day_01
+import day_01 as d1
 
 EXAMPLE = "01_test"
 REAL = "01_input"
 
 
-def test_import_data(filename=EXAMPLE) -> None:
-    """Test loading of file."""
-    instructions = data_loader.load_input_data(filename)
-    actual = instructions[0:2]
-    expected = ["L68", "L30"]
-    assert actual == expected
+@pytest.fixture
+def testing_data() -> list[int]:
+    return [int(x) for x in data_loader.load_input_data(EXAMPLE)]
 
 
-def test_first_question(filename=EXAMPLE) -> None:
+@pytest.fixture
+def real_data() -> list[int]:
+    return [int(x) for x in data_loader.load_input_data(REAL)]
+
+
+def test_first_question(testing_data: list[int]) -> None:
     """Test the first question with example data."""
-    instructions = data_loader.load_input_data(filename)
-    actual = day_01._rotate_dial(instructions)
-    expected = 3
+    counter = d1.count_by_occurrence(d1.group_by_number(testing_data))
+    actual = d1.multiply_most_common_occurrence(counter)
+    expected = 186276
     assert actual == expected
 
 
-def test_first_question_real(filename=REAL) -> None:
-    """Test the first question."""
-    instructions = data_loader.load_input_data(filename)
-    actual = day_01._rotate_dial(instructions)
-    expected = 1168
-    assert actual == expected
-
-
-def test_second_question(filename=EXAMPLE) -> None:
+def test_first_question_real(real_data: list[int]) -> None:
     """Test the first question with example data."""
-    instructions = data_loader.load_input_data(filename)
-    actual = day_01._rotate_dial_secure_password(instructions)
-    expected = 6
-    assert actual == expected
+    counter = d1.count_by_occurrence(d1.group_by_number(real_data))
+    actual = d1.multiply_most_common_occurrence(counter)
+    logger.info(actual)
 
 
-def test_second_question_real(filename=REAL) -> None:
-    """Test the first question with example data."""
-    instructions = data_loader.load_input_data(filename)
-    actual = day_01._rotate_dial_secure_password(instructions)
-    expected = 7199
-    assert actual == expected
-
-
-def test_edge_case() -> None:
-    """Test the edge case proposed in the second question."""
-    actual_zeros, actual_end_dial = day_01._turn_rigt(50, 1000)
-    expected_zeros = 10
-    expected_end_dial = 50
-
-    assert actual_zeros == expected_zeros
-    assert actual_end_dial == expected_end_dial
+def test_count_by(testing_data: list[int]) -> None:
+    """Test that count by works as expected."""
+    occurrence = d1.count_by_occurrence(d1.group_by_number(testing_data))
+    logger.info(f"{occurrence=}")
+    assert occurrence[0] == (6, 57)
+    assert occurrence[1] == (5, 43)
