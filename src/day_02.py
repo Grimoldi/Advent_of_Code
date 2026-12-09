@@ -11,6 +11,14 @@ logger.add(
 )
 
 DEFAULT_PROGRAM = "roygbv"
+DISTANCE_WEIGHT = {
+    "r": 6,
+    "v": 5,
+    "b": 4,
+    "g": 3,
+    "y": 2,
+    "o": 1,
+}
 
 
 def calculate_travel_distance(
@@ -50,3 +58,26 @@ def calculate_total_distance(
             f" adding to the previous {distance - distance_sprint} for a total of {distance}"
         )
     return distance
+
+
+def build_weighten_instructions(instructions: str) -> str:
+    """
+    Reorder the instruction by weigth.
+    I know a way with sorted an lambda must exists though!
+    """
+    weighten_instructions = ""
+    remaining_instructions = instructions
+    for weight in DISTANCE_WEIGHT:
+
+        while weight in remaining_instructions:
+            weighten_instructions += weight
+            index = remaining_instructions.index(weight)
+            if index == 0:
+                left_instructions = ""
+                right_instructions = remaining_instructions[index + 1 :]
+            else:
+                left_instructions = remaining_instructions[0:index]
+                right_instructions = remaining_instructions[index + 1 :]
+            remaining_instructions = f"{left_instructions}{right_instructions}"
+
+    return weighten_instructions
