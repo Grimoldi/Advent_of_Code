@@ -3,7 +3,7 @@ remote := "origin"
 branch := "2026"
 
 # make git and pyproject tag and push to remote git repo.
-tag tag remote=remote branch=branch:
+push remote=remote branch=branch:
     #!/usr/bin/env bash
 
     # exit if any commands return a non 0 exit code (-e)
